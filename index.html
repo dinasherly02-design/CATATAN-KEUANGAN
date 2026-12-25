@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Keuangan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>CatatanKu</h2>
+    <p class="subtitle">KEUANGAN PRIBADI</p>
+
+    <a href="#" class="active" onclick="showPage('dashboard', this)">Dashboard</a>
+    <a href="#" onclick="showPage('transaksi', this)">Transaksi</a>
+    <a href="#" onclick="showPage('kategori', this)">Kategori</a>
+
+    <p class="footer">Catatan Keuangan</p>
+</div>
+
+<main class="content">
+
+    <section id="dashboard" class="page">
+        <h1>Dashboard</h1>
+        <p>Selamat datang di Catatan Keuangan!</p>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Saldo</p>
+                <h2 id="saldo">Rp0</h2>
+            </div>
+            <div class="card">
+                <p>Total Pemasukan</p>
+                <h2 id="pemasukan">Rp0</h2>
+            </div>
+            <div class="card">
+                <p>Total Pengeluaran</p>
+                <h2 id="pengeluaran">Rp0</h2>
+            </div>
+        </div>
+
+        <h2>Transaksi Terbaru</h2>
+        <div id="transaksiTerbaru"></div>
+    </section>
+
+    <section id="transaksi" class="page hidden">
+        <h1>Transaksi</h1>
+
+        <form id="formTransaksi">
+            <label>Nama Transaksi</label>
+            <input type="text" id="nama" placeholder="Contoh: Makan siang" required>
+
+            <label>Jenis Transaksi</label>
+            <select id="jenis">
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+            </select>
+
+            <label>Kategori</label>
+            <input type="text" id="kategoriInput" placeholder="Contoh: Makanan" required>
+
+            <label>Nominal</label>
+            <input type="number" id="nominal" placeholder="Masukkan nominal" min="1" required>
+
+            <label>Tanggal</label>
+            <input type="date" id="tanggal" required>
+
+            <button type="submit">Tambah Transaksi</button>
+        </form>
+
+        <h2>Riwayat Transaksi</h2>
+        <div id="daftarTransaksi"></div>
+    </section>
+
+    <section id="kategori" class="page hidden">
+        <h1>Kategori</h1>
+
+        <form id="formKategori">
+            <label>Nama Kategori</label>
+            <input type="text" id="namaKategori" placeholder="Masukkan kategori" required>
+
+            <button type="submit">Tambah Kategori</button>
+        </form>
+
+        <div id="daftarKategori"></div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
